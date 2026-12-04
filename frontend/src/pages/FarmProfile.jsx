@@ -1,18 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import axios from "axios";
 import {
-  User,
-  MapPin,
-  Sprout,
-  Tractor,
-  Save,
-  Edit3,
-  X,
-  Phone,
   Mail,
-  CheckCircle,
-  Leaf
+  Lock,
+  LogIn,
+  Sprout,
+  CloudSun,
+  TrendingUp,
+  Eye,
+  EyeOff
 } from "lucide-react";
+
+import API_URL from "../api";
+
+const API = `${API_URL}/api/auth`;
 import { useLanguage } from "../context/LanguageContext";
 
 const API_URL = "https://farmsaathi-5p6w.onrender.com/api/profile";
