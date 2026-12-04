@@ -14,7 +14,7 @@ import {
   FlaskConical,
   CalendarDays
 } from "lucide-react";
-
+import API_URL from "../api";
 // ======================================
 // BILINGUAL TEXT HELPER
 // ======================================
@@ -280,7 +280,7 @@ function CropPlanner() {
       }
 
       const response = await axios.post(
-        "http://localhost:5000/api/farms/generate",
+        `${API_URL}/api/farms/generate`,
 
         {
           ...form,

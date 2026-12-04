@@ -16,7 +16,7 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import "./MarketPrices.css";
 import { translateData } from "../utils/translateData";
-const API_URL = "http://localhost:5000/api/market-prices";
+const API_URL = "https://farmsaathi-5p6w.onrender.com/api/market-prices";
 
 const formatPrice = (price) =>
   `₹${Number(price || 0).toLocaleString("en-IN")}`;

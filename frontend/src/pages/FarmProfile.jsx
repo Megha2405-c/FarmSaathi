@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
-const API_URL = "http://localhost:5000/api/profile";
+const API_URL = const API_URL = "https://farmsaathi-5p6w.onrender.com/api/profile";
 
 function FarmProfile() {
   const { language } = useLanguage();
