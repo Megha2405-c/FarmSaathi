@@ -17,7 +17,9 @@ import {
 } from "lucide-react";
 import { translateData } from "../utils/translateData";
 import { useLanguage } from "../context/LanguageContext";
-const API = "http://localhost:5000/api/farms";
+import API_URL from "../api";
+
+const API = `${API_URL}/api/ai`;
 
 function MyPlans() {
   const { language } = useLanguage();

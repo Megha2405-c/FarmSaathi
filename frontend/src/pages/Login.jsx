@@ -11,7 +11,9 @@ import {
   EyeOff
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/auth";
+import API_URL from "../api";
+
+const API = `${API_URL}/api/ai`;
 
 function Login({ onLogin, onRegister }) {
   const [email, setEmail] = useState("");

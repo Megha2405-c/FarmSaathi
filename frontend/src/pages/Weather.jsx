@@ -18,7 +18,9 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import "./Weather.css";
 
-const API = "http://localhost:5000/api/farms";
+import API_URL from "../api";
+
+const API = `${API_URL}/api/ai`;
 
 // ======================================
 // WEATHER DESCRIPTIONS

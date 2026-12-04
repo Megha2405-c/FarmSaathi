@@ -13,8 +13,9 @@ import {
 
 import { useLanguage } from "../context/LanguageContext";
 
-const API = "http://localhost:5000/api/ai";
+import API_URL from "../api";
 
+const API = `${API_URL}/api/ai`;
 function AIAssistant() {
   const { language } = useLanguage();
   const isKannada = language === "kn";

@@ -12,7 +12,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 
 import { useLanguage } from "./context/LanguageContext";
-
+import API_URL from "./api";
 import {
   LayoutDashboard,
   Sprout,
@@ -113,17 +113,18 @@ function App() {
         return;
       }
 
-      try {
-        const token = localStorage.getItem("token");
+      
+        try {
+  const token = localStorage.getItem("token");
 
-        const response = await axios.get(
-          `http://localhost:5000/api/farms/dashboard-stats?userId=${userId}`,
-          {
-            headers: token
-              ? { Authorization: `Bearer ${token}` }
-              : {}
-          }
-        );
+  const response = await axios.get(
+    `${API_URL}/api/farms/dashboard-stats?userId=${userId}`,
+    {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
+    }
+  );
 
         setDashboardStats({
           totalCrops: response.data.totalCrops || 0,

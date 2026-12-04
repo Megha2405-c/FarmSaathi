@@ -2,8 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { Sprout, User, Mail, Lock, Phone, MapPin } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/auth";
-
+const API_URL = "https://farmsaathi-5p6w.onrender.com/api/auth";
 function Register({ onRegister, onLogin }) {
   const [form, setForm] = useState({
     name: "",
