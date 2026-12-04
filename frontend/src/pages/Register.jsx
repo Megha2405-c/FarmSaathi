@@ -39,15 +39,19 @@ function Register({ onRegister, onLogin }) {
         onLogin();
       }, 1200);
 
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "Registration failed. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+   } catch (err) {
+  console.error("REGISTRATION ERROR:", err);
+  console.error("SERVER RESPONSE:", err.response?.data);
 
+  setError(
+    err.response?.data?.message ||
+    err.message ||
+    "Registration failed. Please try again."
+  );
+} finally {
+  setLoading(false);
+}
+  }
   return (
     <div className="auth-page">
       <div className="auth-card">
