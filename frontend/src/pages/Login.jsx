@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 
 import API_URL from "../api";
+const API = `${API_URL}/api/auth`;
 
-const API = `${API_URL}/api/ai`;
 
 function Login({ onLogin, onRegister }) {
   const [email, setEmail] = useState("");
