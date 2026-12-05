@@ -19,7 +19,7 @@ import { translateData } from "../utils/translateData";
 import { useLanguage } from "../context/LanguageContext";
 import API_URL from "../api";
 
-const API = `${API_URL}/api/ai`;
+const API = `${API_URL}/api/farms`;
 
 function MyPlans() {
   const { language } = useLanguage();
@@ -51,7 +51,7 @@ const isKannada = language === "kn";
         throw new Error("Please log in again.");
       }
 
-      const response = await axios.get(`${API}/my-plans`, {
+      const response = await axios.get(`${API_URL}/api/farms/my-plans`, {
         params: { userId },
         headers: getHeaders()
       });

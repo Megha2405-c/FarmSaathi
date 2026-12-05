@@ -205,17 +205,26 @@ function Weather() {
           throw new Error(text.loginError);
         }
 
-        const response = await fetch(
-          `${API}/my-plans?userId=${encodeURIComponent(userId)}`
-        );
+       const response = await fetch(
+  `${API_URL}/api/farms/my-plans?userId=${encodeURIComponent(userId)}`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token") || ""}`
+    }
+  }
+);
 
-        const data = await response.json();
+const contentType = response.headers.get("content-type") || "";
 
-        if (!response.ok) {
-          throw new Error(
-            data.message || text.locationError
-          );
-        }
+if (!contentType.includes("application/json")) {
+  throw new Error("Invalid response from server");
+}
+
+const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(data.message || "Unable to load farm details");
+}
 
         const uniqueLocations = [
           ...new Set(

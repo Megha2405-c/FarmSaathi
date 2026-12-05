@@ -1,22 +1,24 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import {
   Mail,
-  Lock,
-  LogIn,
   Sprout,
-  CloudSun,
   TrendingUp,
-  Eye,
-  EyeOff
+  Edit3,
+  CheckCircle,
+  User,
+  MapPin,
+  Phone,
+  Leaf,
+  X,
+  Save,
+  Tractor
 } from "lucide-react";
-
+import { useLanguage } from "../context/LanguageContext";
 import API_URL from "../api";
 
-const API = `${API_URL}/api/auth`;
-import { useLanguage } from "../context/LanguageContext";
+const API = `${API_URL}/api/profile`;
 
-const API_URL = "https://farmsaathi-5p6w.onrender.com/api/profile";
 
 function FarmProfile() {
   const { language } = useLanguage();
@@ -54,7 +56,7 @@ function FarmProfile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await axios.get(API_URL, {
+        const response = await axios.get(API, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -126,11 +128,11 @@ function FarmProfile() {
         farmingExperience: Number(profile.farmingExperience || 0)
       };
 
-      const response = await axios.put(API_URL, payload, {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      });
+      const response = await axios.put(`${API}`, payload, {
+  headers: {
+    Authorization: `Bearer ${token}`
+  }
+});
 
       setProfile(prev => ({
         ...prev,
